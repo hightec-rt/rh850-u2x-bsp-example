@@ -48,8 +48,11 @@ typedef struct board_led_s {
 #define BSP_BOARD_SUPPORT    0U
 
 
-#ifdef STARTER_KIT_RH850_U2A
+#if defined(STARTER_KIT_RH850_U2A)
 #include "board/board_starterkit_RH850_U2A/board.h"
+#undef BSP_BOARD_SUPPORT
+#elif defined(TARGET_BOARD_RH850_U2B10)
+#include "board/board_targetboard_RH850_U2B10/board.h"
 #undef BSP_BOARD_SUPPORT
 #endif
 

@@ -78,7 +78,7 @@
         },
         {
             "label": "#### [ All Configs ] # Build",
-            "dependsOn": ["#### _iROM_RH850_U2A_SK # Build"],
+            "dependsOn": ["#### _iROM_RH850_U2A_SK # Build", "#### _iROM_RH850_U2B10_TB # Build"],
             "dependsOrder": "sequence",
             "group": { "kind": "build" },
             "options": { "cwd": "${workspaceFolder}" },
@@ -96,7 +96,7 @@
         },
         {
             "label": "#### [ All Configs ] # Install",
-            "dependsOn": ["#### _iROM_RH850_U2A_SK # Install"],
+            "dependsOn": ["#### _iROM_RH850_U2A_SK # Install", "#### _iROM_RH850_U2B10_TB # Install"],
             "dependsOrder": "sequence",
             "group": { "kind": "build" },
             "options": { "cwd": "${workspaceFolder}" },
@@ -114,7 +114,7 @@
         },
         {
             "label": "#### [ All Configs ] # Clean",
-            "dependsOn": ["#### _iROM_RH850_U2A_SK # Clean"],
+            "dependsOn": ["#### _iROM_RH850_U2A_SK # Clean", "#### _iROM_RH850_U2B10_TB # Clean"],
             "dependsOrder": "sequence",
             "group": { "kind": "build" },
             "options": { "cwd": "${workspaceFolder}" },
@@ -181,6 +181,71 @@
                 "command": "if (Test-Path .vscode/settings.json) { [IO.File]::WriteAllText((Resolve-Path .vscode/settings.json).Path, ([IO.File]::ReadAllText((Resolve-Path .vscode/settings.json).Path) -creplace '--compile-commands-dir=[^\\x22]*', '--compile-commands-dir=_iROM_RH850_U2A_SK')) }; make -j8 -s -f makefile -C \"_iROM_RH850_U2A_SK\" clean"
             },
             "linux": { "command": "sed -i 's|--compile-commands-dir=[^\\x22]*|--compile-commands-dir=_iROM_RH850_U2A_SK|' .vscode/settings.json 2>/dev/null || true && make -j8 -s -f makefile -C \"_iROM_RH850_U2A_SK\" clean" },
+            "group": { "kind": "build" },
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": { "base": "$gcc", "fileLocation": ["absolute"] },
+            "presentation": { "showReuseMessage": false, "echo": false, "clear": false, "panel": "shared", "focus": true, "close": false }
+        },
+        {
+            "label": "#### _iROM_RH850_U2B10_TB # Build",
+            "type": "shell",
+            "windows": {
+                "options": { "shell": { "executable": "powershell.exe", "args": ["-NoProfile", "-NoLogo", "-NonInteractive"] } },
+                "command": "if (Test-Path .vscode/settings.json) { [IO.File]::WriteAllText((Resolve-Path .vscode/settings.json).Path, ([IO.File]::ReadAllText((Resolve-Path .vscode/settings.json).Path) -creplace '--compile-commands-dir=[^\\x22]*', '--compile-commands-dir=_iROM_RH850_U2B10_TB')) }; make -j8 -s -f makefile -C \"_iROM_RH850_U2B10_TB\" build"
+            },
+            "linux": { "command": "sed -i 's|--compile-commands-dir=[^\\x22]*|--compile-commands-dir=_iROM_RH850_U2B10_TB|' .vscode/settings.json 2>/dev/null || true && make -j8 -s -f makefile -C \"_iROM_RH850_U2B10_TB\" build" },
+            "group": { "kind": "build" },
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": { "base": "$gcc", "fileLocation": ["absolute"] },
+            "presentation": { "showReuseMessage": false, "echo": false, "clear": false, "panel": "shared", "focus": true, "close": false }
+        },
+        {
+            "label": "#### _iROM_RH850_U2B10_TB # ReBuild",
+            "type": "shell",
+            "windows": {
+                "options": { "shell": { "executable": "powershell.exe", "args": ["-NoProfile", "-NoLogo", "-NonInteractive"] } },
+                "command": "if (Test-Path .vscode/settings.json) { [IO.File]::WriteAllText((Resolve-Path .vscode/settings.json).Path, ([IO.File]::ReadAllText((Resolve-Path .vscode/settings.json).Path) -creplace '--compile-commands-dir=[^\\x22]*', '--compile-commands-dir=_iROM_RH850_U2B10_TB')) }; make -j8 -s -f makefile -C \"_iROM_RH850_U2B10_TB\" rebuild"
+            },
+            "linux": { "command": "sed -i 's|--compile-commands-dir=[^\\x22]*|--compile-commands-dir=_iROM_RH850_U2B10_TB|' .vscode/settings.json 2>/dev/null || true && make -j8 -s -f makefile -C \"_iROM_RH850_U2B10_TB\" rebuild" },
+            "group": { "kind": "build" },
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": { "base": "$gcc", "fileLocation": ["absolute"] },
+            "presentation": { "showReuseMessage": false, "echo": false, "clear": false, "panel": "shared", "focus": true, "close": false }
+        },
+        {
+            "label": "#### _iROM_RH850_U2B10_TB # Install",
+            "type": "shell",
+            "windows": {
+                "options": { "shell": { "executable": "powershell.exe", "args": ["-NoProfile", "-NoLogo", "-NonInteractive"] } },
+                "command": "if (Test-Path .vscode/settings.json) { [IO.File]::WriteAllText((Resolve-Path .vscode/settings.json).Path, ([IO.File]::ReadAllText((Resolve-Path .vscode/settings.json).Path) -creplace '--compile-commands-dir=[^\\x22]*', '--compile-commands-dir=_iROM_RH850_U2B10_TB')) }; make -j8 -s -f makefile -C \"_iROM_RH850_U2B10_TB\" install"
+            },
+            "linux": { "command": "sed -i 's|--compile-commands-dir=[^\\x22]*|--compile-commands-dir=_iROM_RH850_U2B10_TB|' .vscode/settings.json 2>/dev/null || true && make -j8 -s -f makefile -C \"_iROM_RH850_U2B10_TB\" install" },
+            "group": { "kind": "build" },
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": { "base": "$gcc", "fileLocation": ["absolute"] },
+            "presentation": { "showReuseMessage": false, "echo": false, "clear": false, "panel": "shared", "focus": true, "close": false }
+        },
+        {
+            "label": "#### _iROM_RH850_U2B10_TB # ReInstall",
+            "type": "shell",
+            "windows": {
+                "options": { "shell": { "executable": "powershell.exe", "args": ["-NoProfile", "-NoLogo", "-NonInteractive"] } },
+                "command": "if (Test-Path .vscode/settings.json) { [IO.File]::WriteAllText((Resolve-Path .vscode/settings.json).Path, ([IO.File]::ReadAllText((Resolve-Path .vscode/settings.json).Path) -creplace '--compile-commands-dir=[^\\x22]*', '--compile-commands-dir=_iROM_RH850_U2B10_TB')) }; make -j8 -s -f makefile -C \"_iROM_RH850_U2B10_TB\" reinstall"
+            },
+            "linux": { "command": "sed -i 's|--compile-commands-dir=[^\\x22]*|--compile-commands-dir=_iROM_RH850_U2B10_TB|' .vscode/settings.json 2>/dev/null || true && make -j8 -s -f makefile -C \"_iROM_RH850_U2B10_TB\" reinstall" },
+            "group": { "kind": "build" },
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": { "base": "$gcc", "fileLocation": ["absolute"] },
+            "presentation": { "showReuseMessage": false, "echo": false, "clear": false, "panel": "shared", "focus": true, "close": false }
+        },
+        {
+            "label": "#### _iROM_RH850_U2B10_TB # Clean",
+            "type": "shell",
+            "windows": {
+                "options": { "shell": { "executable": "powershell.exe", "args": ["-NoProfile", "-NoLogo", "-NonInteractive"] } },
+                "command": "if (Test-Path .vscode/settings.json) { [IO.File]::WriteAllText((Resolve-Path .vscode/settings.json).Path, ([IO.File]::ReadAllText((Resolve-Path .vscode/settings.json).Path) -creplace '--compile-commands-dir=[^\\x22]*', '--compile-commands-dir=_iROM_RH850_U2B10_TB')) }; make -j8 -s -f makefile -C \"_iROM_RH850_U2B10_TB\" clean"
+            },
+            "linux": { "command": "sed -i 's|--compile-commands-dir=[^\\x22]*|--compile-commands-dir=_iROM_RH850_U2B10_TB|' .vscode/settings.json 2>/dev/null || true && make -j8 -s -f makefile -C \"_iROM_RH850_U2B10_TB\" clean" },
             "group": { "kind": "build" },
             "options": { "cwd": "${workspaceFolder}" },
             "problemMatcher": { "base": "$gcc", "fileLocation": ["absolute"] },

@@ -43,10 +43,10 @@ SIZE_PRINTER_PATH             ?= llvm-size
 LINKER_SCRIPTS                ?= ../rh850-u2x-platform/ld/memory_u2a16.ld ../rh850-u2x-platform/ld/flash_regions_u2a16.ld ../rh850-u2x-platform/ld/linkerscript.ld
 LINKER_SEARCH_DIRS            ?=
 LINKER_ADDITIONAL_LIBS        ?=
-INCLUDE_DIRS                  ?= ../rh850-u2x-platform/bsp ../rh850-u2x-platform/bsp/board ../rh850-u2x-platform/bsp/board/board_starterkit_RH850_U2A ../rh850-u2x-platform/bsp/isr ../rh850-u2x-platform/crt0 ../rh850-u2x-platform/ld ../rh850-u2x-platform/toolchain ../src
+INCLUDE_DIRS                  ?= ../rh850-u2x-platform/bsp ../rh850-u2x-platform/bsp/board ../rh850-u2x-platform/bsp/board/board_starterkit_RH850_U2A ../rh850-u2x-platform/bsp/board/board_targetboard_RH850_U2B10 ../rh850-u2x-platform/bsp/isr ../rh850-u2x-platform/crt0 ../rh850-u2x-platform/ld ../rh850-u2x-platform/toolchain ../src
 INCLUDE_FILES                 ?=
 ASM_SOURCE_FILES              ?= ../rh850-u2x-platform/crt0/startup.S ../rh850-u2x-platform/bsp/isr/except_vect_table.S ../rh850-u2x-platform/bsp/isr/interrupt_vect_table.S
-C_SOURCE_FILES                ?= ../rh850-u2x-platform/crt0/startup_init_memory_sections.c ../rh850-u2x-platform/bsp/board/board_starterkit_RH850_U2A/board.c ../src/main_pe0.c ../src/main_pe1.c ../src/main_pe2.c ../src/main_pe3.c
+C_SOURCE_FILES                ?= ../rh850-u2x-platform/crt0/startup_init_memory_sections.c ../rh850-u2x-platform/bsp/board/board_starterkit_RH850_U2A/board.c ../rh850-u2x-platform/bsp/board/board_targetboard_RH850_U2B10/board.c ../src/main_pe0.c ../src/main_pe1.c ../src/main_pe2.c ../src/main_pe3.c
 CPP_SOURCE_FILES              ?=
 ADDITIONAL_OBJECTS            ?=
 DEFINED_PREPROCESSOR_MACROS   ?= STARTER_KIT_RH850_U2A=1

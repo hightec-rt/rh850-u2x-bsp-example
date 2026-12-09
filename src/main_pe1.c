@@ -13,15 +13,20 @@
  *************************************************************************************************/
 
 #include <stdint.h>
+#include "main.h"
 #include "bsp.h"
 
 
 #if (UC_NB_CORES > 1U)
 
+/* Global variables without a section definition are placed into Self RAM. */
 static volatile       uint32_t self_bss_var;
 static volatile       uint32_t self_data_var = 10000U;
+
+/* Constants remain in FLASH */
 static volatile const uint32_t rodata_var = 2U;
 
+/* Global variables with section definitions like this placed into Cluster RAM */
 TOOLCHAIN_SECTION_BSS_START(".pe1.bss")
 static volatile uint32_t pe1_bss_var;
 TOOLCHAIN_SECTION_BSS_END()
@@ -35,7 +40,11 @@ TOOLCHAIN_SECTION_DATA_END()
  * @brief OSTM1 Interrupt Handler
  *
  */
+#if defined(STARTER_KIT_RH850_U2A)
 __attribute__((interrupt_handler("eiint"))) void isr_eiint200(void)
+#elif defined(TARGET_BOARD_RH850_U2B10)
+__attribute__((interrupt_handler("eiint"))) void isr_eiint361(void)
+#endif
 {
     /* Toggle LED */
     bsp_board_led_Set(BOARD_LED_2, BOARD_LED_SET_TOGGLE);
@@ -51,8 +60,10 @@ void main_pe1(void)
     {
         uint32_t i;
 
-        for (i = 0U; i < 10000U; i++) {}
+        /* Wait some time */
+        for (i = 0U; i < RANDOM_WAIT_TIME_VALUE; i++) {__builtin_v850_snooze();}
 
+        /* Update global variables */
         self_bss_var += rodata_var;
         self_data_var += rodata_var;
         pe1_bss_var += rodata_var;

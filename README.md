@@ -8,8 +8,13 @@ The example demonstrates simple LED blinking, where each active PE (Processor El
 
 ### Supported targets
 
-- Evaluation board
-  - **Renesas RH850/U2A Starter Kit** (with **RH850 U2A16** microcontroller)
+- Evaluation boards
+  - **Renesas RH850/U2A Starter Kit**
+    - MCU: RH850 U2A16
+    - Build configuration: `_iROM_RH850_U2A_SK`
+  - **Renesas RH850/U2B10 Target Board**
+    - MCU: RH850 U2B10
+    - Build configuration: `_iROM_RH850_U2B10_TB`
 
 ### Required toolchains
 
